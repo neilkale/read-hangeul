@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Hangeul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Read Hangeul</h1>
+      <p class="subtitle">Practice reading Korean, one word at a time</p>
+    </header>
+
+    <!-- Input State -->
+    <div id="input-view" class="view">
+      <textarea 
+        id="text-input" 
+        placeholder="Paste your Hangeul text here..."
+        rows="8"
+      ></textarea>
+      <button id="start-btn" class="btn">Start Practice</button>
+    </div>
+
+    <!-- Play State -->
+    <div id="play-view" class="view hidden">
+      <div class="word-display">
+        <div id="korean-word" class="korean"></div>
+        <div id="romanization" class="romanization"></div>
+        <div id="english-word" class="english"></div>
+      </div>
+      <div class="progress">
+        <span id="word-count"></span>
+      </div>
+      <div class="controls">
+        <div class="control-row">
+          <span class="key">←</span> <span class="key">→</span> navigate
+          <span class="divider">·</span>
+          <span class="key">Space</span> pronounce
+          <span class="divider">·</span>
+          <span class="key">R</span> romanize
+        </div>
+        <div class="control-row">
+          <span class="key">Esc</span> back
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-view" class="view hidden">
+      <div class="loader"></div>
+      <p>Translating...</p>
+    </div>
+  </div>
+
+  <footer class="attribution">
+    Built by <a href="https://neilkale.github.io" target="_blank" rel="noopener">Neil Kale</a>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
