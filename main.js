@@ -126,6 +126,7 @@ function renderSentence() {
   }).join(' ');
   
   koreanWord.innerHTML = html;
+  koreanWord.classList.toggle('romanization-hidden', !showRomanization);
   romanization.style.display = 'none'; // Hide the old romanization element
   englishWord.textContent = sentence.english;
   
@@ -275,6 +276,48 @@ textInput.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('keydown', handleKeydown);
+
+// Mobile button controls
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const speakBtn = document.getElementById('speak-btn');
+const romanBtn = document.getElementById('roman-btn');
+const backBtn = document.getElementById('back-btn');
+
+prevBtn.addEventListener('click', prevWord);
+nextBtn.addEventListener('click', nextWord);
+speakBtn.addEventListener('click', pronounceWord);
+romanBtn.addEventListener('click', toggleRomanization);
+backBtn.addEventListener('click', () => {
+  showView(inputView);
+  textInput.focus();
+});
+
+// Swipe gesture support
+let touchStartX = 0;
+let touchEndX = 0;
+
+function handleSwipe() {
+  const swipeThreshold = 50;
+  const diff = touchEndX - touchStartX;
+  
+  if (Math.abs(diff) > swipeThreshold) {
+    if (diff > 0) {
+      prevWord(); // Swipe right = previous
+    } else {
+      nextWord(); // Swipe left = next
+    }
+  }
+}
+
+playView.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+playView.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, { passive: true });
 
 // Focus input on load
 textInput.focus();

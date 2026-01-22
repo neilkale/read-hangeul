@@ -36,7 +36,19 @@
       <div class="progress">
         <span id="word-count"></span>
       </div>
-      <div class="controls">
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <button id="prev-btn" class="touch-btn" aria-label="Previous word">←</button>
+        <button id="speak-btn" class="touch-btn touch-btn-primary" aria-label="Pronounce">🔊</button>
+        <button id="next-btn" class="touch-btn" aria-label="Next word">→</button>
+      </div>
+      <div class="mobile-controls-secondary">
+        <button id="roman-btn" class="touch-btn-small" aria-label="Toggle romanization">Aa</button>
+        <button id="back-btn" class="touch-btn-small" aria-label="Back to input">✕</button>
+      </div>
+
+      <!-- Desktop Controls -->
+      <div class="controls desktop-only">
         <div class="control-row">
           <span class="key">←</span> <span class="key">→</span> navigate
           <span class="divider">·</span>

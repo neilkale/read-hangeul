@@ -138,11 +138,20 @@ h1 {
   margin-bottom: 2.5rem;
   line-height: 1.4;
   max-width: 100%;
+  min-height: 12rem; /* Keep English translation fixed */
 }
 
 .korean .word-container {
   display: inline-block;
   position: relative;
+  vertical-align: top;
+  padding-bottom: 1.4rem;
+  margin-bottom: -0.2rem;
+}
+
+.korean.romanization-hidden .word-container {
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .korean .word-container > span:first-child {
@@ -159,10 +168,9 @@ h1 {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  top: 100%;
+  bottom: 0;
   font-size: 1.2rem;
   color: var(--accent);
-  margin-top: 0.2rem;
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -242,6 +250,73 @@ h1 {
   }
 }
 
+/* Mobile Controls */
+.mobile-controls {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-controls-secondary {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.touch-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: 2px solid var(--tan);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-btn:active {
+  transform: scale(0.95);
+  background-color: var(--tan-light);
+}
+
+.touch-btn-primary {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 1.8rem;
+}
+
+.touch-btn-primary:active {
+  background-color: var(--accent-hover);
+}
+
+.touch-btn-small {
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  border: 2px solid var(--tan);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.touch-btn-small:active {
+  transform: scale(0.95);
+  background-color: var(--tan-light);
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .container {
@@ -253,30 +328,32 @@ h1 {
   }
 
   .korean {
-    font-size: 3.5rem;
+    font-size: 2rem;
+    min-height: 10rem;
   }
 
   .english {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
 
-  .controls {
-    font-size: 0.85rem;
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .mobile-controls-secondary {
+    display: flex;
   }
 
   .attribution {
     font-size: 0.85rem;
   }
 
-  .divider {
-    display: block;
-    margin: 0.5rem 0;
-    visibility: hidden;
-  }
-
-  .divider::after {
-    content: '';
-    visibility: visible;
+  .word-display {
+    padding: 1rem;
   }
 }
 
